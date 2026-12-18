@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi malla curricular · UNS</title>
+<style>
+:root{--bg:#fff5f8;--paper:#fff;--ink:#49343e;--muted:#89747e;--line:#efd5df;--rose:#e8b7ca;--rose2:#d77fa4;--rose-light:#fbe4ed;--rose-deep:#a94f78;--sage:#f7e8ee;--sage-ink:#914968}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:34px max(22px,calc((100vw - 1120px)/2));background:linear-gradient(120deg,#f6dce7,#fff5f8 68%);border-bottom:1px solid var(--line)}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:700;color:var(--rose-deep)}
+h1{font:500 clamp(28px,4vw,42px)/1.12 Georgia,serif;margin:8px 0}.subtitle{color:var(--muted)}
+main{max-width:1120px;margin:24px auto;padding:0 20px 60px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat,.panel,.course{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.stat{padding:15px 17px}.stat strong{display:block;font:26px Georgia,serif}.stat span{font-size:12px;color:var(--muted)}
+.progress{padding:17px 19px;margin-bottom:22px}.progress-top{display:flex;justify-content:space-between;margin-bottom:9px;font-size:13px}
+.track{height:9px;border-radius:20px;background:#eee8e9;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--rose2));width:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 12px;background:white;color:var(--ink)}
+input{flex:1;min-width:190px}button{cursor:pointer}button:hover{border-color:var(--rose2)}
+.year{margin:27px 0}.year-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.year-head h2{font:25px Georgia,serif;margin:0}.rule{height:1px;background:var(--line);flex:1}
+.semesters{display:grid;grid-template-columns:1fr 1fr;gap:15px}.semester{border:1px solid var(--line);border-radius:16px;padding:15px;background:#fdfcfc}
+.sem-title{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-deep);font-weight:750;margin:0 0 11px}
+.courses{display:grid;gap:9px}.course{padding:12px 13px;box-shadow:none}.course.approved{border-color:#dfa9bf;background:#fff8fb}.course.regular{border-color:#dfcbd2}.course.inprogress{border-color:#e7c4d2}.course.locked{background:#f8f4f5;border-style:dashed;border-color:#d8cbd0;opacity:.83}.lock-note{font-size:11px;color:#98677b;margin:8px 0 0}.average-card{background:linear-gradient(135deg,#f8e1ea,#fff);border-color:#e5b9cb}
+.course-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.code{font-size:10px;color:var(--muted);letter-spacing:.06em}.course h3{font-size:14px;line-height:1.3;margin:2px 0 0;font-weight:650}
+.status{font-size:10px;border-radius:30px;padding:4px 8px;white-space:nowrap;background:#f0eeee;color:#777}.status.approved{background:#f1e2e8;color:#874e66}.status.regular{background:#f6edf0;color:#98677b}.status.inprogress{background:#f5f0e5;color:#8b7443}
+.controls{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.controls select{font-size:12px;padding:7px 9px;flex:1;min-width:130px}.grade{width:86px;min-width:86px;flex:0;padding:7px 9px;font-size:12px}.grade[hidden]{display:none}
+.details{margin-top:9px;border-top:1px solid #f0e8eb;padding-top:8px}details summary{font-size:11px;color:var(--rose-deep);cursor:pointer}.prereq{font-size:11px;color:var(--muted);margin:6px 0 0}
+.note{padding:15px 18px;margin-top:18px;background:#f5eff1;border:1px solid var(--line);border-radius:14px;font-size:12px;color:#6f6268}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.semesters{grid-template-columns:1fr}header{padding:27px 20px}}
+</style></head><body>
+<header><div class="eyebrow">Universidad Nacional del Sur · Plan 2012</div><h1>Mi camino en Computación</h1><div class="subtitle">Licenciatura en Ciencias de la Computación · Tu recorrido, materia por materia.</div></header>
+<main>
+<section class="stats">
+<div class="stat"><strong id="total">—</strong><span>Materias y espacios</span></div>
+<div class="stat"><strong id="approved">0</strong><span>Aprobadas</span></div>
+<div class="stat"><strong id="regular">0</strong><span>Cursadas / regulares</span></div>
+<div class="stat"><strong id="pending">—</strong><span>Pendientes</span></div>
+  <div class="stat average-card"><strong id="average">—</strong><span>Promedio de aprobadas con nota</span></div>
+</section>
+<section class="panel progress"><div class="progress-top"><strong>Progreso de la carrera</strong><span id="percent">0%</span></div><div class="track"><div class="fill" id="fill"></div></div></section>
+<div class="toolbar"><input id="search" type="search" placeholder="Buscar una materia..."><select id="filter"><option value="all">Todos los estados</option><option value="pending">Sin cursar</option><option value="inprogress">Cursando</option><option value="regular">Cursada / regular</option><option value="approved">Aprobada</option></select><button id="reset">Restablecer progreso</button></div>
+<div id="curriculum"></div>
+<div class="note"><b>Guardado:</b> los cambios se guardan automáticamente en este navegador y dispositivo. Para que se sincronicen entre celulares y computadoras, después podemos conectar una base de datos con inicio de sesión.</div>
+<div class="note"><b>Correlatividades:</b> se muestran según el PDF Plan 2012 que compartiste. En esta primera versión son informativas; la página no bloquea automáticamente materias.</div>
+</main>
+<script>
+const courses=[
+{y:0,s:0,c:"ATI",n:"Algoritmos y Resolución de Problemas",group:"Periodo de ingreso · ATI"},
+{y:0,s:0,c:"ATI",n:"Matemática",group:"Periodo de ingreso · ATI"},
+{y:1,s:1,c:"5793",n:"Resolución de Problemas y Algoritmos"},
+{y:1,s:1,c:"5912",n:"Elementos de Álgebra y de Geometría"},
+{y:1,s:2,c:"5551",n:"Análisis Matemático I"},
+{y:1,s:2,c:"7713",n:"Introducción a la Programación Orientada a Objetos",cc:["Resolución de Problemas y Algoritmos","Elementos de Álgebra y de Geometría"],fa:["Resolución de Problemas y Algoritmos","Elementos de Álgebra y de Geometría"]},
+{y:1,s:2,c:"7791",n:"Lenguajes Formales y Autómatas",cc:["Resolución de Problemas y Algoritmos","Elementos de Álgebra y de Geometría"],fa:["Resolución de Problemas y Algoritmos","Elementos de Álgebra y de Geometría"]},
+{y:2,s:1,c:"7655",n:"Estructuras de Datos",cc:["Análisis Matemático I","Introducción a la Programación Orientada a Objetos"],ca:["Resolución de Problemas y Algoritmos"],fa:["Análisis Matemático I","Introducción a la Programación Orientada a Objetos"]},
+{y:2,s:1,c:"7949",n:"Teoría de la Computabilidad",cc:["Introducción a la Programación Orientada a Objetos","Lenguajes Formales y Autómatas"],ca:["Elementos de Álgebra y de Geometría"],fa:["Introducción a la Programación Orientada a Objetos","Lenguajes Formales y Autómatas"]},
+{y:2,s:2,c:"5552",n:"Análisis Matemático II",ca:["Análisis Matemático I"],fa:["Análisis Matemático I"]},
+{y:2,s:2,c:"7951",n:"Tecnología de Programación",cc:["Estructuras de Datos"],ca:["Introducción a la Programación Orientada a Objetos"],fa:["Estructuras de Datos"]},
+{y:2,s:2,c:"5744",n:"Organización de Computadoras",cc:["Lenguajes Formales y Autómatas","Estructuras de Datos"],ca:["Introducción a la Programación Orientada a Objetos"],fa:["Lenguajes Formales y Autómatas","Estructuras de Datos"]},
+{y:3,s:1,c:"5704",n:"Lógica para Ciencias de la Computación",cc:["Tecnología de Programación"],ca:["Teoría de la Computabilidad"],fa:["Teoría de la Computabilidad","Tecnología de Programación"]},
+{y:3,s:1,c:"5534",n:"Análisis y Diseño de Sistemas",cc:["Tecnología de Programación"],ca:["Estructuras de Datos"],fa:["Tecnología de Programación"]},
+{y:3,s:1,c:"5561",n:"Arquitectura de Computadoras",cc:["Organización de Computadoras"],ca:["Lenguajes Formales y Autómatas"],fa:["Organización de Computadoras"]},
+{y:3,s:2,c:"7810",n:"Métodos de Computación Científica",cc:["Análisis Matemático II"],ca:["Lenguajes Formales y Autómatas","Estructuras de Datos"],fa:["Lenguajes Formales y Autómatas","Estructuras de Datos","Análisis Matemático II"]},
+{y:3,s:2,c:"7820",n:"Modelos Estadísticos para Ciencias de la Computación",cc:["Lenguajes Formales y Autómatas"],ca:["Análisis Matemático I","Resolución de Problemas y Algoritmos"],fa:["Lenguajes Formales y Autómatas","Análisis Matemático I","Resolución de Problemas y Algoritmos"]},
+{y:3,s:2,c:"7925",n:"Sistemas Operativos y Distribuidos",cc:["Arquitectura de Computadoras"],ca:["Organización de Computadoras"],fa:["Arquitectura de Computadoras"]},
+{y:3,s:2,c:"7552",n:"Bases de Datos",cc:["Lógica para Ciencias de la Computación","Análisis y Diseño de Sistemas"],fa:["Lógica para Ciencias de la Computación","Análisis y Diseño de Sistemas"]},
+{y:4,s:1,c:"5696",n:"Lenguajes de Programación",cc:["Sistemas Operativos y Distribuidos","Bases de Datos"],ca:["Lógica para Ciencias de la Computación"],fa:["Sistemas Operativos y Distribuidos","Bases de Datos"]},
+{y:4,s:1,c:"5587",n:"Diseño y Desarrollo de Software",cc:["Bases de Datos"],ca:["Análisis y Diseño de Sistemas"],fa:["Bases de Datos"]},
+{y:4,s:1,c:"7903",n:"Redes de Computadoras",cc:["Sistemas Operativos y Distribuidos"],fa:["Sistemas Operativos y Distribuidos"]},
+{y:4,s:2,c:"5684",n:"Inteligencia Artificial",cc:["Bases de Datos"],ca:["Lógica para Ciencias de la Computación"],fa:["Bases de Datos"]},
+{y:4,s:2,c:"7502",n:"Administración de Proyectos de Software",cc:["Diseño y Desarrollo de Software"],fa:["Diseño y Desarrollo de Software"]},
+{y:4,s:2,c:"5576",n:"Compiladores e Intérpretes",cc:["Lenguajes de Programación"],fa:["Lenguajes de Programación"]},
+{y:5,s:1,c:"5523",n:"Algoritmos y Complejidad",cc:["Lógica para Ciencias de la Computación","Métodos de Computación Científica"],ca:["Tecnología de Programación"],fa:["Lógica para Ciencias de la Computación","Métodos de Computación Científica"]},
+{y:5,s:1,c:"7680",n:"Ingeniería de Aplicaciones de Web",cc:["Diseño y Desarrollo de Software","Redes de Computadoras"],ca:["Bases de Datos"],fa:["Diseño y Desarrollo de Software","Redes de Computadoras"]},
+{y:5,s:1,c:"OPT-1",n:"Optativa (primer cuatrimestre)",special:"Requisito indicado en el plan: 15 materias aprobadas o 18 materias cursadas."},
+{y:5,s:2,c:"OPT-2",n:"Optativa (segundo cuatrimestre)",special:"Requisito indicado en el plan: 15 materias aprobadas o 18 materias cursadas."},
+{y:5,s:2,c:"5979",n:"Tesis de Licenciatura",special:"Requiere tercer año aprobado y Lenguajes de Programación aprobada. La dirección de tesis puede requerir materias específicas."}
+];
+const storageKey="mallaUNS2012_ati_v1";let state={};try{state=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){}
+const root=document.getElementById("curriculum");
+function safe(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function line(label,a){return a?.length?`<p class="prereq"><b>${label}:</b> ${a.map(safe).join(" · ")}</p>`:""}
+function render(){
+let q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value;root.innerHTML="";
+let groups=[{title:"Periodo de ingreso · ATI",items:courses.filter(x=>x.y===0)}];
+for(let y=1;y<=5;y++)groups.push({title:["","Primer","Segundo","Tercer","Cuarto","Quinto"][y]+" año",items:courses.filter(x=>x.y===y)});
+groups.forEach(g=>{let items=g.items.filter(x=>(x.n+" "+x.c).toLowerCase().includes(q)&& (f==="all"||(state[x.c+"-"+x.n]?.status||"pending")===f));if(!items.length)return;
+let sec=document.createElement("section");sec.className="year";sec.innerHTML=`<div class="year-head"><h2>${g.title}</h2><div class="rule"></div></div>`;
+if(g.title.startsWith("Periodo")){let box=document.createElement("div");box.className="courses";sec.appendChild(box);items.forEach(x=>box.appendChild(card(x)));}else{let wrap=document.createElement("div");wrap.className="semesters";[1,2].forEach(s=>{let sem=document.createElement("div");sem.className="semester";sem.innerHTML=`<h3 class="sem-title">${s===1?"Primer":"Segundo"} cuatrimestre</h3><div class="courses"></div>`;items.filter(x=>x.s===s).forEach(x=>sem.querySelector(".courses").appendChild(card(x)));if(!items.some(x=>x.s===s))sem.querySelector(".courses").innerHTML='<span class="prereq">Sin materias en este filtro</span>';wrap.appendChild(sem)});sec.appendChild(wrap)}root.appendChild(sec)});
+updateStats();
+}
+function statusOf(name){let found=courses.find(c=>c.n===name);return found?(state[found.c+"-"+found.n]?.status||"pending"):"pending"}
+function blockers(x){let missing=[];(x.cc||[]).forEach(n=>{if(!["regular","approved"].includes(statusOf(n)))missing.push(n+" (cursada/regular)")});(x.ca||[]).forEach(n=>{if(statusOf(n)!=="approved")missing.push(n+" (aprobada)")});if(x.c.startsWith("OPT-")){let passed=courses.filter(c=>c.y>0&&state[c.c+"-"+c.n]?.status==="approved").length;let taken=courses.filter(c=>c.y>0&&["regular","approved"].includes(state[c.c+"-"+c.n]?.status)).length;if(passed<15&&taken<18)missing.push("15 materias aprobadas o 18 cursadas (optativa)")}if(x.c==="5979"){let thirdYearDone=courses.filter(c=>c.y>=1&&c.y<=3).every(c=>state[c.c+"-"+c.n]?.status==="approved");if(!thirdYearDone)missing.push("tercer año aprobado");if(statusOf("Lenguajes de Programación")!=="approved")missing.push("Lenguajes de Programación (aprobada)")}return missing}
+function card(x){let id=x.c+"-"+x.n,st=state[id]?.status||"pending",grade=state[id]?.grade??"",missing=blockers(x),locked=missing.length>0&&["pending","inprogress"].includes(st);let el=document.createElement("article");el.className="course "+st+(locked?" locked":"");
+let extra=[line("Para cursar · cursadas",x.cc),line("Para cursar · aprobadas",x.ca),line("Para final · cursadas",x.fc),line("Para final · aprobadas",x.fa)].join("");
+let lockHtml=locked?`<p class="lock-note">🔒 Bloqueada: falta ${missing.map(safe).join("; ")}. Completá esas correlatividades para habilitarla.</p>`:"";
+el.innerHTML=`<div class="course-top"><div><div class="code">${safe(x.c==="ATI"?"INGRESO ATI":x.c)}</div><h3>${safe(x.n)}</h3></div><span class="status ${st}">${({pending:"Sin cursar",inprogress:"Cursando",regular:"Cursada / regular",approved:"Aprobada"})[st]}</span></div><div class="controls"><select aria-label="Estado de ${safe(x.n)}" ${locked?"disabled":""}><option value="pending">Sin cursar</option><option value="inprogress">Cursando</option><option value="regular">Cursada / regular</option><option value="approved">Aprobada</option></select><input class="grade" type="number" min="0" max="10" step="0.1" placeholder="Nota" aria-label="Nota" ${st==="approved"?"":"hidden"}></div>${lockHtml}${extra||x.special?`<div class="details"><details><summary>Correlatividades / requisitos</summary>${extra}${x.special?`<p class="prereq">${safe(x.special)}</p>`:""}</details></div>`:""}`;
+let sel=el.querySelector("select"),inp=el.querySelector(".grade");sel.value=st;inp.value=grade;sel.addEventListener("change",()=>{state[id]={...(state[id]||{}),status:sel.value};if(sel.value!=="approved")delete state[id].grade;save();render()});inp.addEventListener("change",()=>{let v=inp.value;if(v!==""&&(Number(v)<0||Number(v)>10)){alert("Ingresá una nota entre 0 y 10.");inp.value="";return}state[id]={...(state[id]||{}),grade:v};save();updateStats()});return el}
+function save(){localStorage.setItem(storageKey,JSON.stringify(state))}
+function updateStats(){let count=courses.length,approved=courses.filter(x=>state[x.c+"-"+x.n]?.status==="approved").length,regular=courses.filter(x=>state[x.c+"-"+x.n]?.status==="regular").length,progress=courses.filter(x=>["approved","regular"].includes(state[x.c+"-"+x.n]?.status)).length;let grades=courses.filter(x=>state[x.c+"-"+x.n]?.status==="approved"&&state[x.c+"-"+x.n]?.grade!==undefined&&state[x.c+"-"+x.n]?.grade!=="").map(x=>Number(state[x.c+"-"+x.n].grade)).filter(Number.isFinite);let avg=grades.length?grades.reduce((a,b)=>a+b,0)/grades.length:null;document.getElementById("total").textContent=count;document.getElementById("approved").textContent=approved;document.getElementById("regular").textContent=regular;document.getElementById("pending").textContent=count-approved-regular;document.getElementById("average").textContent=avg===null?"—":avg.toFixed(2).replace(".",",");document.getElementById("percent").textContent=Math.round(progress/count*100)+"%";document.getElementById("fill").style.width=(progress/count*100)+"%"}
+document.getElementById("search").addEventListener("input",render);document.getElementById("filter").addEventListener("change",render);document.getElementById("reset").addEventListener("click",()=>{if(confirm("¿Seguro que querés borrar todos los estados y notas guardados en este navegador?")){state={};save();render()}});render();
+</script></body></html>
